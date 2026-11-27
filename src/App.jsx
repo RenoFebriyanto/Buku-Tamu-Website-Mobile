@@ -24,6 +24,20 @@ function validateForm({ nama, noHp, alamat }) {
   return errors;
 }
 
+function TopNav() {
+  return (
+    <nav className="top-nav" aria-label="Navigasi atas">
+      <div className="brand">
+        <div className="logo-icon" aria-hidden="true">
+          A
+        </div>
+        <span className="brand-name">Arjaba</span>
+      </div>
+      <span className="event-pill">Pameran 2026</span>
+    </nav>
+  );
+}
+
 export default function App() {
   const [form, setForm] = useState({ nama: '', noHp: '', alamat: '' });
   const [errors, setErrors] = useState({});
@@ -107,10 +121,8 @@ export default function App() {
 
   if (submittedName) {
     return (
-      <main className="page-shell page-shell--success">
-        <div className="top-bar">
-          <span className="event-pill">Pameran Arjaba</span>
-        </div>
+      <main className="page-shell">
+        <TopNav />
 
         <section className="card card--success" aria-live="polite">
           <div className="success-icon" aria-hidden="true">
@@ -119,8 +131,8 @@ export default function App() {
           <h1 className="success-title">Terima Kasih, {submittedName}!</h1>
           <p className="success-desc">
             {hasEkatalogUrl
-              ? 'Data buku tamu Anda sudah tersimpan. Anda akan diarahkan otomatis ke E-Katalog Arjaba.'
-              : 'Data buku tamu Anda sudah tersimpan. Link E-Katalog sedang disiapkan oleh tim kami.'}
+              ? 'Data kunjungan Anda sudah tersimpan. Anda akan diarahkan otomatis ke E-Katalog Arjaba.'
+              : 'Data kunjungan Anda sudah tersimpan. Link E-Katalog sedang disiapkan oleh tim kami.'}
           </p>
 
           {hasEkatalogUrl && (
@@ -140,14 +152,18 @@ export default function App() {
             </>
           )}
 
-          <button type="button" className="btn-link" onClick={handleReset}>
+          <button
+            type="button"
+            className="btn-secondary-pill"
+            onClick={handleReset}
+          >
             Isi untuk pengunjung lain
           </button>
         </section>
 
         <p className="footer-note">
           {hasEkatalogUrl
-            ? 'Tombol manual tetap tersedia jika browser HP memblokir auto-redirect.'
+            ? 'Klik tombol di atas jika halaman tidak berpindah otomatis.'
             : 'Terima kasih telah mengunjungi booth Pameran Arjaba.'}
         </p>
       </main>
@@ -156,23 +172,23 @@ export default function App() {
 
   return (
     <main className="page-shell">
-      <div className="top-bar">
-        <span className="event-pill">Pameran Arjaba</span>
-      </div>
+      <TopNav />
 
-      <header className="header">
-        <div className="brand-row">
-          <div className="logo-mark" aria-hidden="true">
-            A
+      <header className="hero">
+        <h1 className="hero-title">Buku Tamu Pameran Arjaba.</h1>
+
+        <div className="gallery-strip" aria-hidden="true">
+          <span className="tag-pill tag-pill--blue">@arjaba</span>
+          <div className="mini-cards">
+            <span className="mini-card mini-card--coral" />
+            <span className="mini-card mini-card--amber" />
+            <span className="mini-card mini-card--mint" />
           </div>
-          <div className="brand-meta">
-            <span className="brand-kicker">ARJABA EXHIBITION</span>
-            <span className="brand-sub">Buku Tamu Digital</span>
-          </div>
+          <span className="tag-pill tag-pill--mint">E-Katalog</span>
         </div>
-        <h1 className="hero-title">Selamat Datang di Pameran Arjaba</h1>
+
         <p className="hero-subtitle">
-          Silakan isi buku tamu singkat di bawah ini untuk langsung melihat E-Katalog produk kami.
+          Isi data singkat di bawah ini untuk langsung mengakses E-Katalog kami.
         </p>
       </header>
 
