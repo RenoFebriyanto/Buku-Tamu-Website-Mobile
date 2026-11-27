@@ -9,14 +9,12 @@ use Illuminate\View\View;
 
 class GuestController extends Controller
 {
-
     public function index(): View
     {
         $guests = Guest::latest()->get();
 
         return view('guests.index', compact('guests'));
     }
-
 
     public function create(): View
     {
@@ -31,8 +29,13 @@ class GuestController extends Controller
             'alamat' => ['required', 'string', 'max:255'],
         ]);
 
-        Guest::create($validated);
+        $guest = Guest::create($validated);
 
-        return redirect()->away(config('services.ekatalog_url'));
+        return redirect()
+            ->route('guests.create')
+            ->with('guest_success', [
+                'nama' => $guest->nama,
+                'ekatalog_url' => config('services.ekatalog_url'),
+            ]);
     }
 }

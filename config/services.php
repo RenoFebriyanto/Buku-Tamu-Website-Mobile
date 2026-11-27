@@ -36,6 +36,6 @@ return [
     ],
 
     // Link tujuan setelah pengunjung mengisi buku tamu (bisa diubah di .env)
-    'ekatalog_url' => env('EKATALOG_URL', 'https://online.pubhtml5.com/jidgo/owvu/'),
+    'ekatalog_url' => env('EKATALOG_URL', 'https://online.pubhtml5.com/jidgo/bhjl/'),
 
 ];

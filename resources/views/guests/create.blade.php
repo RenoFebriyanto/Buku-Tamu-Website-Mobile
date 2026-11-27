@@ -25,6 +25,8 @@
             --border: #E4DCF0;
             --error: #DC322F;
             --error-bg: #FEF2F2;
+            --success: #1E8E62;
+            --success-bg: #E9F9F2;
         }
 
         * {
@@ -206,6 +208,34 @@
             gap: 18px;
         }
 
+        .card--success {
+            padding: 34px 24px 30px;
+            border-radius: 28px;
+            align-items: center;
+            text-align: center;
+            animation: cardFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .success-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+            padding-bottom: 16px;
+        }
+
+        @keyframes cardFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .field {
             display: flex;
             flex-direction: column;
@@ -295,6 +325,7 @@
             justify-content: center;
             gap: 8px;
             cursor: pointer;
+            text-decoration: none;
             box-shadow: 0 8px 20px rgba(91, 64, 137, 0.24);
             transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
         }
@@ -311,6 +342,27 @@
             background-color: var(--purple-dark);
             opacity: 0.9;
             cursor: not-allowed;
+        }
+
+        .btn-secondary-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 999px;
+            background-color: var(--lavender-soft);
+            color: var(--purple);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-secondary-pill:hover {
+            background-color: #E3D7F7;
         }
 
         .spinner {
@@ -333,6 +385,77 @@
             }
         }
 
+        /* Animated Success Checkmark (Design 03) */
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 999px;
+            background-color: var(--success-bg);
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        .success-check-svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .success-check-path {
+            stroke: var(--success);
+            stroke-width: 3.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            stroke-dasharray: 40;
+            stroke-dashoffset: 40;
+            animation: drawCheck 0.45s cubic-bezier(0.65, 0, 0.45, 1) 0.2s forwards;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes drawCheck {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .success-title {
+            font-weight: 600;
+            font-size: 26px;
+            line-height: 1.22;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .success-desc {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        .countdown-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background-color: var(--lavender-soft);
+            color: var(--purple);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
         .footer-note {
             text-align: center;
             font-size: 11.5px;
@@ -343,6 +466,10 @@
     </style>
 </head>
 <body>
+    @php
+        $guestSuccess = session('guest_success');
+    @endphp
+
     <main class="page-shell">
         <nav class="top-nav" aria-label="Navigasi atas">
             <div class="brand">
@@ -352,110 +479,172 @@
             <span class="event-pill">Pameran 2026</span>
         </nav>
 
-        <header class="hero">
-            <h1 class="hero-title">Buku Tamu Pameran Harjaba.</h1>
+        @if ($guestSuccess)
+            @php
+                $firstName = explode(' ', trim($guestSuccess['nama']))[0] ?: $guestSuccess['nama'];
+                $ekatalogUrl = $guestSuccess['ekatalog_url'] ?? config('services.ekatalog_url');
+            @endphp
 
-            <div class="gallery-strip" aria-hidden="true">
-                <span class="tag-pill tag-pill--purple">@harjaba.id</span>
-                <div class="mini-cards">
-                    <span class="mini-card mini-card--lime"></span>
-                    <span class="mini-card mini-card--purple"></span>
-                    <span class="mini-card mini-card--lavender"></span>
+            <div class="success-stage">
+                <section class="card card--success" aria-live="polite">
+                    <div class="success-icon" aria-hidden="true">
+                        <svg class="success-check-svg" viewBox="0 0 28 28">
+                            <path class="success-check-path" d="M6 14.5 L11.5 20 L22 8.5" />
+                        </svg>
+                    </div>
+
+                    <h1 class="success-title">Terima Kasih, {{ $firstName }}!</h1>
+                    <p class="success-desc">
+                        Data kunjungan Anda sudah tersimpan. Anda akan diarahkan otomatis ke E-Katalog Harjaba.
+                    </p>
+
+                    <div id="countdown-pill" class="countdown-pill">
+                        Mengalihkan dalam 2 detik...
+                    </div>
+
+                    <a
+                        id="ekatalog-link"
+                        class="btn-primary"
+                        href="{{ $ekatalogUrl }}"
+                        rel="noopener noreferrer"
+                    >
+                        Buka E-Katalog Sekarang ↗
+                    </a>
+
+                    <a class="btn-secondary-pill" href="{{ route('guests.create') }}">
+                        Isi untuk pengunjung lain
+                    </a>
+                </section>
+
+                <p class="footer-note">
+                    Klik tombol di atas jika halaman tidak berpindah otomatis.
+                </p>
+            </div>
+
+            <script>
+                (function () {
+                    const targetUrl = @json($ekatalogUrl);
+                    const pill = document.getElementById('countdown-pill');
+                    let seconds = 2;
+
+                    const timer = setInterval(function () {
+                        seconds -= 1;
+                        if (seconds > 0) {
+                            pill.textContent = 'Mengalihkan dalam ' + seconds + ' detik...';
+                        } else {
+                            clearInterval(timer);
+                            pill.textContent = 'Membuka E-Katalog...';
+                            window.location.assign(targetUrl);
+                        }
+                    }, 1000);
+                })();
+            </script>
+        @else
+            <header class="hero">
+                <h1 class="hero-title">Buku Tamu Pameran Harjaba.</h1>
+
+                <div class="gallery-strip" aria-hidden="true">
+                    <span class="tag-pill tag-pill--purple">@harjaba.id</span>
+                    <div class="mini-cards">
+                        <span class="mini-card mini-card--lime"></span>
+                        <span class="mini-card mini-card--purple"></span>
+                        <span class="mini-card mini-card--lavender"></span>
+                    </div>
+                    <span class="tag-pill tag-pill--lime">E-Katalog</span>
                 </div>
-                <span class="tag-pill tag-pill--lime">E-Katalog</span>
-            </div>
 
-            <p class="hero-subtitle">
-                Isi data singkat di bawah ini untuk langsung mengakses E-Katalog kami.
+                <p class="hero-subtitle">
+                    Isi data singkat di bawah ini untuk langsung mengakses E-Katalog kami.
+                </p>
+            </header>
+
+            <form id="guestbook-form" class="card" action="{{ route('guests.store') }}" method="POST">
+                @csrf
+
+                <div class="field">
+                    <label class="field-label" for="nama">
+                        Nama Lengkap <span class="field-required">*</span>
+                    </label>
+                    <input
+                        id="nama"
+                        name="nama"
+                        type="text"
+                        autocomplete="name"
+                        maxlength="100"
+                        placeholder="Contoh: Budi Santoso"
+                        value="{{ old('nama') }}"
+                        class="field-input @error('nama') field-input--error @enderror"
+                        required
+                    >
+                    @error('nama')
+                        <span class="field-helper field-helper--error">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="telp">
+                        No. HP / WhatsApp <span class="field-required">*</span>
+                    </label>
+                    <input
+                        id="telp"
+                        name="telp"
+                        type="tel"
+                        inputmode="tel"
+                        autocomplete="tel"
+                        maxlength="20"
+                        placeholder="08xx xxxx xxxx"
+                        value="{{ old('telp') }}"
+                        class="field-input @error('telp') field-input--error @enderror"
+                        required
+                    >
+                    @error('telp')
+                        <span class="field-helper field-helper--error">{{ $message }}</span>
+                    @else
+                        <span class="field-helper">Digunakan untuk konfirmasi &amp; info katalog</span>
+                    @enderror
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="alamat">
+                        Alamat <span class="field-required">*</span>
+                    </label>
+                    <textarea
+                        id="alamat"
+                        name="alamat"
+                        rows="3"
+                        maxlength="255"
+                        autocomplete="street-address"
+                        placeholder="Contoh: Jl. Merdeka No. 12, Surabaya"
+                        class="field-input field-textarea @error('alamat') field-input--error @enderror"
+                        required
+                    >{{ old('alamat') }}</textarea>
+                    @error('alamat')
+                        <span class="field-helper field-helper--error">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <button id="submit-btn" type="submit" class="btn-primary">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span id="submit-label">Simpan &amp; Buka E-Katalog →</span>
+                </button>
+            </form>
+
+            <p class="footer-note">
+                Data Anda aman dan hanya digunakan untuk keperluan pameran Harjaba.
             </p>
-        </header>
 
-        <form id="guestbook-form" class="card" action="{{ route('guests.store') }}" method="POST">
-            @csrf
+            <script>
+                const form = document.getElementById('guestbook-form');
+                const submitBtn = document.getElementById('submit-btn');
+                const submitLabel = document.getElementById('submit-label');
 
-            <div class="field">
-                <label class="field-label" for="nama">
-                    Nama Lengkap <span class="field-required">*</span>
-                </label>
-                <input
-                    id="nama"
-                    name="nama"
-                    type="text"
-                    autocomplete="name"
-                    maxlength="100"
-                    placeholder="Contoh: Budi Santoso"
-                    value="{{ old('nama') }}"
-                    class="field-input @error('nama') field-input--error @enderror"
-                    required
-                >
-                @error('nama')
-                    <span class="field-helper field-helper--error">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <div class="field">
-                <label class="field-label" for="telp">
-                    No. HP / WhatsApp <span class="field-required">*</span>
-                </label>
-                <input
-                    id="telp"
-                    name="telp"
-                    type="tel"
-                    inputmode="tel"
-                    autocomplete="tel"
-                    maxlength="20"
-                    placeholder="08xx xxxx xxxx"
-                    value="{{ old('telp') }}"
-                    class="field-input @error('telp') field-input--error @enderror"
-                    required
-                >
-                @error('telp')
-                    <span class="field-helper field-helper--error">{{ $message }}</span>
-                @else
-                    <span class="field-helper">Digunakan untuk konfirmasi &amp; info katalog</span>
-                @enderror
-            </div>
-
-            <div class="field">
-                <label class="field-label" for="alamat">
-                    Alamat <span class="field-required">*</span>
-                </label>
-                <textarea
-                    id="alamat"
-                    name="alamat"
-                    rows="3"
-                    maxlength="255"
-                    autocomplete="street-address"
-                    placeholder="Contoh: Jl. Merdeka No. 12, Surabaya"
-                    class="field-input field-textarea @error('alamat') field-input--error @enderror"
-                    required
-                >{{ old('alamat') }}</textarea>
-                @error('alamat')
-                    <span class="field-helper field-helper--error">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <button id="submit-btn" type="submit" class="btn-primary">
-                <span class="spinner" aria-hidden="true"></span>
-                <span id="submit-label">Simpan &amp; Buka E-Katalog →</span>
-            </button>
-        </form>
-
-        <p class="footer-note">
-            Data Anda aman dan hanya digunakan untuk keperluan pameran Harjaba.
-        </p>
+                form.addEventListener('submit', function () {
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('is-loading');
+                    submitLabel.textContent = 'Menyimpan data...';
+                });
+            </script>
+        @endif
     </main>
-
-    <script>
-        const form = document.getElementById('guestbook-form');
-        const submitBtn = document.getElementById('submit-btn');
-        const submitLabel = document.getElementById('submit-label');
-
-        form.addEventListener('submit', function () {
-            submitBtn.disabled = true;
-            submitBtn.classList.add('is-loading');
-            submitLabel.textContent = 'Menyimpan data...';
-        });
-    </script>
 </body>
 </html>

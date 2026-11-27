@@ -28,13 +28,22 @@ class GuestBookTest extends TestCase
             'alamat' => 'Jl. Merdeka No. 10, Surabaya',
         ]);
 
-        $response->assertRedirect('https://katalog.contoh.id');
+        $response->assertRedirect(route('guests.create'));
+        $response->assertSessionHas('guest_success', [
+            'nama' => 'Budi Santoso',
+            'ekatalog_url' => 'https://katalog.contoh.id',
+        ]);
 
         $this->assertDatabaseHas('guests', [
             'nama' => 'Budi Santoso',
             'telp' => '081234567890',
             'alamat' => 'Jl. Merdeka No. 10, Surabaya',
         ]);
+
+        $followUp = $this->get(route('guests.create'));
+        $followUp->assertStatus(200);
+        $followUp->assertSee('Terima Kasih, Budi!');
+        $followUp->assertSee('https://katalog.contoh.id');
     }
 
     public function test_validasi_gagal_jika_data_kosong(): void
