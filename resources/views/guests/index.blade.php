@@ -59,17 +59,11 @@
             gap: 10px;
         }
 
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
-            background: var(--purple);
-            color: var(--lime);
-            font-weight: 700;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .brand-logo {
+            height: 52px;
+            width: auto;
+            display: block;
+            object-fit: contain;
         }
 
         h1 {
@@ -141,8 +135,8 @@
     <div class="container">
         <div class="header">
             <div class="title-wrap">
-                <div class="logo-icon">h</div>
-                <h1>Daftar Tamu Harjaba</h1>
+                <img class="brand-logo" src="{{ asset('images/harjaba-logo.png') }}" alt="Harjaba Art Exhibition">
+                <h1>Daftar Tamu</h1>
                 <span class="badge-count">{{ $guests->count() }} tamu</span>
             </div>
             <a class="btn-back" href="{{ route('guests.create') }}">+ Form Buku Tamu</a>

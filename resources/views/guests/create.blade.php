@@ -83,28 +83,13 @@
         .brand {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
         }
 
-        .logo-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 9px;
-            background-color: var(--purple);
-            color: var(--lime);
-            font-weight: 700;
-            font-size: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .brand-name {
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: var(--ink);
+        .brand-logo {
+            height: 54px;
+            width: auto;
+            display: block;
+            object-fit: contain;
         }
 
         .event-pill {
@@ -472,10 +457,9 @@
 
     <main class="page-shell">
         <nav class="top-nav" aria-label="Navigasi atas">
-            <div class="brand">
-                <div class="logo-icon" aria-hidden="true">h</div>
-                <span class="brand-name">Harjaba</span>
-            </div>
+            <a class="brand" href="{{ route('guests.create') }}">
+                <img class="brand-logo" src="{{ asset('images/harjaba-logo.png') }}" alt="Harjaba Art Exhibition">
+            </a>
             <span class="event-pill">Pameran 2026</span>
         </nav>
 
